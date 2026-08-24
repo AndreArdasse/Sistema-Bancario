@@ -3,24 +3,27 @@ public abstract class Conta {
     private String titular;
     private double saldo;
 
-    public Conta (int numero, String titular, double saldo){
+    public Conta(int numero, String titular, double saldo) {
         this.numero = numero;
         this.titular = titular;
         this.saldo = 0.0;
     }
 
-    public Conta (int numero, String titular, double saldo) {
-        this.numero = numero;
-        this.titular = titular;
-        this.saldo = saldo;
-    }
     public void depositar(double valor) {
 //lógica
-
+        if (valor <= 0) {
+            throw new IllegalArgumentException("Valor de depósito deve ser positivo");
+        }
+        this.saldo += valor;
     }
 
-    pubic void sacar(double valor) {
+    void sacar(double valor) {
 //lógica
-
+        if (valor <= 0) {
+            throw new IllegalArgumentException("Valor de saque deve ser positivo");
+        } else if (valor > this.saldo) {
+            throw new IllegalArgumentException("Saldo insuficiente");
+        }
+        this.saldo -= valor;
     }
 }
